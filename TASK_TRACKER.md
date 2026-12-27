@@ -2,18 +2,18 @@
 
 **Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked
 
-**Last updated:** 2026-11-28
-**Current phase:** ✅ Phases 1–5 + 7 COMPLETE · ✅ corrective fix phases complete (see below) · ✅ Phase 6 **Tableau Public** dashboard BUILT (8 dashboards, 49 sheets, generated from code) and tested in Tableau 2026.3.2; 🔲 publication pending (owner's sign-in)
+**Last updated:** 2026-12-27
+**Current phase:** ✅ Phases 1–5 + 7 COMPLETE · ✅ corrective fix phases F1–F19 complete (see below) · ✅ Phase 6 **Tableau Public** dashboard BUILT (8 dashboards, 49 sheets, generated from code), post-deployment fixes applied (F19), and tested in Tableau 2026.3.2; 🔲 republication of the fixed workbook pending (owner's sign-in)
 **Overall progress:** All analysis is complete and validated by one command
-(`scripts/run_all_validations.py`: 18 PASS, 0 FAIL, 6 deliberate SKIP). The
+(`scripts/run_all_validations.py`: **18 PASS, 0 FAIL, 6 deliberate SKIP**, re-verified 2026-12-27). The
 dashboard data lives in `tableau/data/` (byte-identical re-export, MD5 manifests).
 The 90 measures are Tableau calculated fields whose logic is validated against
-independent SQL (**264/264**). A Tableau workbook with the full model, all 100
-calculated fields and KPI check sheets is **generated from code** and validated against
-Tableau's official 2026.3 schema (16/16). The first version failed to open (error D2E8DA72) and was repaired; the repaired file has not been opened yet, and the
-chart sheets and dashboards are now built and tested in Tableau (F18). **Nothing is published.**
-build, publication and screenshots (MT-03–MT-07), the final GitHub push. Live
-checklist: `documentation/project_completion_checklist.md`.
+independent SQL (**264/264**). The generated workbook passes Tableau's official 2026.3 schema
+(**17/17**), the packaged extracts pass **21/21** (`--fresh`), and all 8 dashboards / 49 sheets
+were tested in Tableau 2026.3.2 (F18–F19). An earlier version was published on 2026-11-28; **the
+fixed workbook has not been republished yet.** Remaining manual items: click-testing actions,
+republishing and full-page published screenshots (MT-05–MT-07), and optional MT-01 Excel chart.
+Live checklist: `documentation/project_completion_checklist.md`.
 Rows below record each phase as it was completed; superseded figures are marked. Rows about the retired first dashboard tool are a **HISTORICAL RECORD** (Phase 6 history block, fix phases F3–F12).
 
 ---
@@ -233,7 +233,7 @@ Rows below record each phase as it was completed; superseded figures are marked.
 | 8.3 | Limitations | [x] | README, `business_insights.md` and `kpi_definitions.md`; no separate `limitations.md` |
 | 8.4 | Setup / reproduction instructions | [x] | README, `mysql_setup.md`, `.env.example`, validation runner |
 | 8.5 | Embed dashboard screenshots | [ ] | Waits for the Tableau build and publication (manual, macOS) |
-| 8.6 | Push to GitHub | [~] | Pushed through F6 (commit b6eb1a6); final push pending your instruction |
+| 8.6 | Push to GitHub | [x] | Synced through commit `7c5bc97` (F19, 2026-11-28); documentation audit updates follow |
 | 8.7 | Phase 8 review gate | [ ] | After screenshots and final push |
 
 ---

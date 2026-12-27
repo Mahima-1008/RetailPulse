@@ -1,6 +1,6 @@
 # RetailPulse — Tableau Public Dashboard
 
-**Status (2026-11-28): workbook with 8 dashboards and 49 worksheets generated and tested in Tableau; not published yet.**
+**Status (2026-12-27): workbook with 8 dashboards and 49 worksheets generated, post-deployment fixes applied, and tested in Tableau 2026.3.2. An earlier version was published on 2026-11-28; the fixed workbook has not been republished yet.**
 
 **Open `tableau/RetailPulse_Final.twbx`.** It is generated from code and contains:
 - the data as six Tableau **extracts** (`.hyper` files inside the package), which Tableau Public requires,
@@ -26,7 +26,7 @@ Validated on macOS:
 - **in Tableau itself:** every dashboard and every worksheet opened without an error dialog, and the SQL
   Tableau generated returned the specified figures (`reports/tableau_final_validation.md`)
 
-Not tested: clicks (no UI scripting on this Mac). Not done: publishing (needs the owner's sign-in), screenshots.
+Not tested: clicks (no UI scripting on this Mac). Not done: republishing the fixed workbook (needs the owner's sign-in), full-page published screenshots (desktop before/after captures are in `reports/tableau_post_deployment_screenshots/`).
 
 ## Why Tableau Public
 
@@ -48,7 +48,7 @@ project's only BI tool.
 | `RetailPulse_Final.twbx` | **Open this one.** Packaged workbook with the six `.hyper` extracts inside (package-relative paths); built by `tableau/scripts/build_tableau_extracts.py`. Git-ignored (contains data) |
 | `RetailPulse_Final.twb` | The same workbook reading the extracts from `tableau/extracts/` by absolute path (this Mac). Git-ignored |
 | `extracts/` | `RP_Orders.hyper`, `RP_Customers.hyper`, `RP_Cohorts.hyper`, `RP_Categories.hyper`, `RP_Sellers.hyper`, `RP_Stage_Summary.hyper`: every table of each data source in schema "Extract", loaded with Hyper's CSV reader. Git-ignored |
-| `scripts/` | `build_tableau_extracts.py` (extracts + Final workbook), `validate_tableau_extracts.py` (20 checks) and `tableau_runtime_check.py` (opens every dashboard and worksheet in Tableau Desktop itself and checks Tableau's own log and generated SQL, plus saved filter/parameter values; macOS, run with Tableau closed, ≈35 min) |
+| `scripts/` | `build_tableau_extracts.py` (extracts + Final workbook), `validate_tableau_extracts.py` (20 checks; 21 with `--fresh`) and `tableau_runtime_check.py` (opens every dashboard and worksheet in Tableau Desktop itself and checks Tableau's own log and generated SQL, plus saved filter/parameter values; macOS, run with Tableau closed, ≈35 min) |
 | `RetailPulse_repaired.twb` | Previous version (live CSV connections; opens, but cannot be saved to Tableau Public). Kept, with `RetailPulse_repaired.twb.backup`. `RetailPulse.twb.backup` is the original first version. Git-ignored |
 | `schema/` | Tableau's official workbook schema 2026.3 (Apache 2.0), used by `scripts/validate_tableau_workbook.py` |
 | `tableau_calc_validation_results.csv` | One row per validator check (264) |
@@ -78,7 +78,8 @@ the formula validation and the workbook are all generated from it, so they canno
 |---|---|
 | ✅ Logic validated by Python + SQL | Each formula's logic was emulated with Tableau's rules over the exact CSVs. It equals an independent SQL answer on the base tables in all 223 reference contexts. Also checked: drill-through values, revenue reconciliation through every source, field references after the renames, and 9 wrong formulations shown to be wrong |
 | ✅ Workbook structure validated | the generated `.twb` passes Tableau's official 2026.3 XSD. Its relationships, captions, types and 100 formulas equal the registry; a mutation test shows the schema check catches planted errors |
-| 🔲 Pending manual Tableau runtime test | Tableau opening the workbook and computing the emulated values; chart sheets, dashboards, filters, actions, formatting; publication; screenshots |
+| ✅ Tableau runtime test complete | 8/8 dashboards, 49/49 worksheets, and 6/6 saved filter/parameter tests pass in Tableau Desktop Public Edition 2026.3.2 (`reports/tableau_post_deployment_fixes.md`) |
+| 🔲 Pending manual steps | click-testing of interactive actions; republishing the fixed workbook to Tableau Public (owner sign-in); full-page published screenshots |
 
 One documented difference: 311 sellers that share a revenue value with another seller get
 a slightly different cumulative share. The largest difference is 0.0201 percentage points,

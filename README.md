@@ -10,18 +10,22 @@ command. The interactive dashboard is designed for **Tableau Public**. A Tableau
 is **generated from code**. It contains the six data sources, relationships, field names, types,
 2 parameters, 90 measures plus 10 helper fields, and KPI check sheets. It is validated against
 Tableau's official 2026.3 schema, and its formulas against independent SQL. The generated
-workbook now holds **8 interactive dashboards and 49 worksheets** on six packaged `.hyper`
-extracts, and every dashboard and sheet was opened and checked in Tableau Desktop Public
-Edition 2026.3.2 ([`reports/tableau_final_validation.md`](reports/tableau_final_validation.md)).
-**It is not published on Tableau Public yet** (that needs the owner's sign-in).
+workbook now holds **8 interactive dashboards and 49 worksheets** across **10 Tableau data
+sources** over six packaged `.hyper` extracts, and every dashboard and sheet was opened and
+checked in Tableau Desktop Public Edition 2026.3.2
+([`reports/tableau_final_validation.md`](reports/tableau_final_validation.md),
+[`reports/tableau_post_deployment_fixes.md`](reports/tableau_post_deployment_fixes.md)).
+An earlier version was published on Tableau Public on 2026-11-28, after which layout and
+table-calculation fixes were applied locally; **the fixed workbook has not been republished
+yet** (that needs the owner's sign-in), and no public dashboard URL is stored in this repository.
 
 | Area | Status |
 |---|---|
 | Data profiling, cleaning, MySQL model, SQL and pandas analysis, 14 business insights | ✅ Complete and validated |
 | Data-quality investigation, metric audit, security hardening, one-command validation | ✅ Complete |
 | Tableau data sources, data model, 90 calculated fields (logic), dashboard specification, Mac build guide | ✅ Prepared and validated on macOS |
-| Tableau workbook `tableau/RetailPulse_Final.twbx`: 8 dashboards, 49 worksheets (41 charts + 8 KPI strips), filters, drill-through actions, six `.hyper` extracts, generated from code | ✅ Built and tested in Tableau 2026.3.2: 8/8 dashboards open with no error; 49/49 sheets show the specified figures; filter logic 6/6 (`reports/tableau_final_validation.md`) |
-| Publication on Tableau Public, 8 screenshots, click-testing of actions | 🔲 Needs the owner: Tableau Public sign-in; screenshots need Screen Recording permission or the published view |
+| Tableau workbook `tableau/RetailPulse_Final.twbx`: 8 dashboards, 49 worksheets (41 charts + 8 KPI strips), filters, drill-through actions, 10 Tableau data sources over six `.hyper` extracts, generated from code | ✅ Built, post-deployment fixes applied, and tested in Tableau 2026.3.2: 8/8 dashboards open with no error; 49/49 sheets show the specified figures; filter logic 6/6 (`reports/tableau_post_deployment_fixes.md`) |
+| Republish fixed Tableau workbook, verify public URL, capture 8 full-page published screenshots, click-test actions | 🔲 Needs the owner: Tableau Public sign-in to republish; desktop before/after window captures exist in `reports/tableau_post_deployment_screenshots/` |
 | Manual Excel revenue chart (MT-01) | 🔲 Optional |
 
 Full checklist: [`documentation/project_completion_checklist.md`](documentation/project_completion_checklist.md) ·
@@ -171,7 +175,7 @@ Each priority is labelled decision-ready or hypothesis in the insights report.
 
 ---
 
-## Tableau dashboard (built; publication pending)
+## Tableau dashboard (built and fixed locally; republication pending)
 
 Six dashboards and two drill-through dashboards, specified sheet by sheet in
 [`tableau/dashboard_specification.md`](tableau/dashboard_specification.md):
@@ -193,18 +197,24 @@ whole workbook (sheets, dashboards, filters, actions, formatting) is generated f
 (`scripts/tableau_registry.py`) and the chart definitions in `scripts/tableau_charts.py`, so the
 formulas in the workbook, the documentation and the validation are identical. The checks:
 - the formulas' logic against independent SQL (`scripts/validate_tableau_calcs.py`, 264 checks)
-- extracts and workbook structure (`tableau/scripts/validate_tableau_extracts.py`, 20 checks: every extract value equals the CSVs; 100/100 formulas; every dashboard, filter and action reference resolves; official 2026.3 XSD)
+- extracts and workbook structure (`tableau/scripts/validate_tableau_extracts.py`, 20 checks; 21/21 with `--fresh`: every extract value equals the CSVs; 100/100 formulas; every dashboard, filter and action reference resolves; official 2026.3 XSD)
 - **in Tableau itself** (`tableau/scripts/tableau_runtime_check.py`): 8/8 dashboards open with 0 error dialogs and 0 query errors; 49/49 worksheets return the specified figures from Tableau's own SQL; 6/6 filter and parameter tests equal the specification's filtered values
 
-Design: fixed 1400 × 1150 px pages with a header (question and period), filter controls, a KPI
-strip, two rows of charts, the mandatory caveats and a data-licence footer; one restrained
-palette (orange primary, grey comparison, orange-blue diverging), BRL currency and 2-dp
-percentages. Differences from the written specification (e.g. no navigation buttons and no
-parameter actions, which Tableau 2026.3.2 rejected) are listed with reasons in the report.
+Design: fixed 1400 × 1150 px pages (detail pages 1400 × 1000 px) with a header (question and
+period), filter controls, a KPI strip, two rows of charts, the mandatory caveats and a data-licence
+footer; one restrained palette (orange primary, grey comparison, orange-blue diverging), BRL
+currency and 2-dp percentages. Differences from the written specification (e.g. no navigation
+buttons and no parameter actions, which Tableau 2026.3.2 rejected) are listed with reasons in
+[`reports/tableau_final_validation.md`](reports/tableau_final_validation.md).
 
-**Dashboard access:** not published yet. Once you publish it, the Tableau Public link and eight
-real screenshots (`reports/dashboard_screenshots/`) will be added here. No screenshots exist
-yet, and none will be simulated.
+**Dashboard access:** an earlier version was published on 2026-11-28, and post-deployment fixes
+(table-calculation addressing, nested RFM shares, fixed-size zones, KPI readability, colours,
+legends, cohort heatmap labels, side-by-side delay bars) are recorded in
+[`reports/tableau_post_deployment_fixes.md`](reports/tableau_post_deployment_fixes.md), with 16
+before/after Tableau Desktop window captures (top ~85% of each page) in
+`reports/tableau_post_deployment_screenshots/`. **The fixed workbook has not been republished yet**,
+and no Tableau Public URL or full-page published screenshots (`reports/dashboard_screenshots/`) are
+stored here.
 
 ---
 
@@ -239,7 +249,9 @@ RetailPulse/
 ├── excel/            spreadsheet exploration workbook
 ├── notebooks/        01 profiling · 02 cleaning · 03 EDA · 04 data-quality investigation
 ├── reports/          business insights, EDA, SQL, cleaning, Excel reports, audits ·
-│                     eda_charts/ (15) · data_quality_charts/ (2) · dashboard_screenshots/ (pending)
+│                     Tableau validation & post-deployment fix reports · eda_charts/ (15) ·
+│                     data_quality_charts/ (2) · tableau_post_deployment_screenshots/ (16 before/after JPGs) ·
+│                     dashboard_screenshots/ (pending published captures)
 ├── scripts/          rp_db.py (DB connection) · run_all_validations.py · validators ·
 │                     Tableau registry, exporters and workbook generator · Excel workbook builders
 ├── sql/              01 schema · 02 import · 03–06 analysis (34 queries) · 07 views · 08 validation ·
@@ -324,11 +336,11 @@ compared with a recorded baseline:
 | Tableau analytical sources (vs live SQL and a pandas rebuild) | 90 / 90 |
 | Tableau data readiness (files, MD5, keys, 8 relationships, blanks) | 24 / 24 |
 | Tableau calculated fields (90 measures in Tableau semantics vs independent SQL) | 264 / 264 |
-| Generated Tableau workbook (official XSD 2026.3, relationships, captions, formulas, sort format) | 16 / 16 |
-| Tableau extracts (`.hyper`, queried and compared with the CSVs) + extract-based final workbook, built fresh | 20 / 20 |
+| Generated Tableau workbook (official XSD 2026.3, relationships, captions, formulas, sort format, Measure Names) | 17 / 17 |
+| Tableau extracts (`.hyper`, queried and compared with the CSVs) + extract-based final workbook, built fresh | 21 / 21 |
 | Insight evidence (`sql/11` vs pandas) | 78 / 78 |
-| Notebook 03 (30 code cells) · notebook 04 | 15 / 15 · 10 / 10 |
-| Repository: links, paths, references, secrets, ignores | all pass |
+| Notebook 03 (30 code cells) · notebook 04 (17 code cells) | 15 / 15 · 10 / 10 |
+| Repository: links, paths, references, secrets, ignores | 18 / 18 |
 
 **Never run by the suite** (destructive or regenerating; admin or manual only):
 `sql/01`, `sql/02`, `sql/07`, `sql/10`, notebook 02 (rewrites `dataset/cleaned/`), and
@@ -359,6 +371,11 @@ Notebooks 03 and 04 need `.env` for their MySQL cross-checks.
 - 4.98% of reviews on delivered orders were answered before arrival. Delay-vs-rating
   results are shown with and without them.
 - Relationships are associations; the data cannot establish cause.
+- Known dashboard items (documented in [`reports/tableau_post_deployment_fixes.md`](reports/tableau_post_deployment_fixes.md)):
+  the fixed workbook has not been republished to Tableau Public yet; click-a-state filter actions
+  and drill-through menu actions were not click-tested automatically (no UI scripting); minor
+  cosmetic labels remain (stage bar shows 3 decimals; Tableau appends `"along category"` on two
+  measure labels).
 - Known technical item (documented, not hidden): the MySQL view `vw_monthly_revenue`
   computes MoM and 3-month averages across the 2016/2017 data gap, and its monthly AOV
   includes 8 item-less orders. No reported figure or dashboard measure uses those
@@ -377,7 +394,7 @@ Notebooks 03 and 04 need `.env` for their MySQL cross-checks.
 | Analytical sources for the dashboard | [`documentation/analytical_sources.md`](documentation/analytical_sources.md) |
 | Data quality and cleaning decisions | [`data_quality_report.md`](documentation/data_quality_report.md) · [`cleaning_decisions.md`](documentation/cleaning_decisions.md) |
 | Reports | [`eda_report.md`](reports/eda_report.md) · [`sql_analysis_report.md`](reports/sql_analysis_report.md) · [`data_cleaning_report.md`](reports/data_cleaning_report.md) · [`excel_exploration_report.md`](reports/excel_exploration_report.md) |
-| Tableau dashboard | [`tableau/README.md`](tableau/README.md) |
+| Tableau dashboard | [`tableau/README.md`](tableau/README.md) · [`tableau_final_validation.md`](reports/tableau_final_validation.md) · [`tableau_post_deployment_fixes.md`](reports/tableau_post_deployment_fixes.md) |
 | Audits (historical records) | [`final_project_audit.md`](reports/final_project_audit.md) · [`phase6_documentation_audit.md`](reports/phase6_documentation_audit.md) · [`metric_audit_history.md`](reports/metric_audit_history.md) |
 
 ---

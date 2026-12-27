@@ -1,11 +1,9 @@
 # RetailPulse — Project Completion Checklist
 
-**Updated:** 2026-11-28 (dashboards built and tested in Tableau) · **Overall status: READY TO PUBLISH; not complete.**
-All repository work is done and validated. What remains is the manual work:
-- the Tableau dashboard: publication on Tableau Public (owner's sign-in) and 8 screenshots; the build and the
-  Tableau runtime test are done (`reports/tableau_final_validation.md`)
-- one optional Excel chart
-- the final GitHub push
+**Updated:** 2026-12-27 (re-validated 18 PASS / 0 FAIL / 6 SKIP; F19 post-deployment fixes verified locally) · **Overall status: READY TO REPUBLISH; not fully closed.**
+All repository code, analysis, and local Tableau runtime checks are done and validated. What remains is manual:
+- republishing the fixed Tableau workbook (`tableau/RetailPulse_Final.twbx`) to Tableau Public (owner's sign-in), click-testing actions, and capturing 8 full-page published screenshots (`reports/dashboard_screenshots/`)
+- one optional Excel chart (MT-01)
 
 Legend: ✅ done · 🔲 outstanding (manual) · ⚠ done with a documented limitation
 
@@ -26,14 +24,14 @@ Legend: ✅ done · 🔲 outstanding (manual) · ⚠ done with a documented limi
 | Dashboard data: 5 view extracts + 9 analytical sources in `tableau/data/`, byte-identical re-export, MD5 manifests | ✅ | `scripts/export_tableau_data.py`, `scripts/export_tableau_sources.py`, `scripts/check_tableau_data.py` (24/24) |
 | Analytical sources equal live SQL and a pandas rebuild | ✅ | `sql/09_dashboard_sources.sql`, `scripts/validate_tableau_sources.py` (90/90) |
 | Tableau data model: 6 data sources, 8 relationships, keys, types, filter rules | ✅ | `tableau/data_model.md` |
-| 90 measures as Tableau calculated fields (+10 helpers, 2 parameters), logic validated against independent SQL | ⚠ | `tableau/calculated_fields.md`, `scripts/validate_tableau_calcs.py` (264/264). Tableau syntax and runtime: pending the manual build |
-| Tableau extracts (6 `.hyper` files, Hyper API) and extract-based `tableau/RetailPulse_Final.twbx` for Tableau Public | ⚠ | `tableau/scripts/build_tableau_extracts.py`; `tableau/scripts/validate_tableau_extracts.py` (19/19: every value equals the CSVs). Opened and tested in Tableau 2026.3.2: 8/8 KPI sheets, values equal to the reference |
-| Tableau workbook generated from code (model, relationships, 100 calculated fields, parameters, 8 KPI check sheets) | ⚠ | `scripts/build_tableau_workbook.py`; `scripts/validate_tableau_workbook.py` (16/16, official XSD 2026.3). Not yet opened in Tableau |
+| 90 measures as Tableau calculated fields (+10 helpers, 2 parameters), logic validated against independent SQL | ✅ | `tableau/calculated_fields.md`, `scripts/validate_tableau_calcs.py` (264/264); tested in Tableau 2026.3.2 (`reports/tableau_post_deployment_fixes.md`) |
+| Tableau extracts (6 `.hyper` files, Hyper API) and extract-based `tableau/RetailPulse_Final.twbx` for Tableau Public | ✅ | `tableau/scripts/build_tableau_extracts.py`; `tableau/scripts/validate_tableau_extracts.py --fresh` (21/21: every value equals the CSVs). Opened and tested in Tableau 2026.3.2: 8/8 dashboards, 49/49 sheets, 6/6 filter tests |
+| Tableau workbook generated from code (model, relationships, 100 calculated fields, parameters, 8 KPI check sheets) | ✅ | `scripts/build_tableau_workbook.py`; `scripts/validate_tableau_workbook.py` (17/17, official XSD 2026.3); tested in Tableau 2026.3.2 |
 | Read-only MySQL account `retailpulse_app` | ✅ | `sql/10_app_user.sql` (template), permission tests in Phase 5 |
 | Environment-based configuration | ✅ | `.env.example`, `scripts/rp_db.py`, `.env` git-ignored |
 | Evidence for recommendations (second-purchase timing, freight bands, free-shipping threshold impact, regional freight) | ✅ | `sql/11_insight_evidence.sql`, `scripts/validate_insight_evidence.py` (78/78) |
 | Repository checks: links, paths, no retired-tool references, no secrets, ignores | ✅ | `scripts/check_repository.py` |
-| One-command validation | ✅ | `scripts/run_all_validations.py` (18 PASS, 0 FAIL, 6 deliberate SKIP; 2026-11-28) |
+| One-command validation | ✅ | `scripts/run_all_validations.py` (18 PASS, 0 FAIL, 6 deliberate SKIP; re-verified 2026-12-27) |
 
 ## 2. Validated analytical outputs
 
@@ -78,8 +76,8 @@ acceptance list: [`tableau/tableau_completion_checklist.md`](../tableau/tableau_
 | Open `tableau/RetailPulse_Final.twbx` (extracts); confirm model and KPI check sheets | ✅ 2026-11-28, tested in Tableau (`reports/tableau_validation_report.md`) |
 | Build 39 chart/table sheets, 6 dashboards + 2 detail dashboards, filters and actions, mandatory captions | ✅ 2026-11-28, generated from code (41 chart sheets, 8 dashboards, 9 filter controls, 6 actions) |
 | Test every value in the Tableau checklist §4 and §6 (runtime test) | ✅ 8/8 dashboards, 49/49 sheets, 6/6 filter/parameter tests in Tableau 2026.3.2 (`reports/tableau_final_validation.md`); clicks not tested |
-| Publish to Tableau Public after the safety checklist; verify in a private window | 🔲 |
-| Capture 8 real screenshots into `reports/dashboard_screenshots/` | 🔲 |
+| Publish to Tableau Public after the safety checklist; verify in a private window | 🔲 earlier version published 2026-11-28; **fixed workbook not republished yet** |
+| Capture 8 real screenshots into `reports/dashboard_screenshots/` | 🔲 16 desktop before/after window captures in `reports/tableau_post_deployment_screenshots/` |
 
 ## 5. Remaining manual Excel work (optional)
 
@@ -101,11 +99,11 @@ acceptance list: [`tableau/tableau_completion_checklist.md`](../tableau/tableau_
 
 | Check | Status |
 |---|---|
-| `scripts/run_all_validations.py` passes | ✅ 2026-11-27 |
+| `scripts/run_all_validations.py` passes | ✅ 2026-12-27 (18 PASS · 0 FAIL · 6 SKIP) |
 | No password or secret in committable files | ✅ |
 | No application code connects as root | ✅ |
 | Raw and cleaned datasets unchanged | ✅ |
 | Documentation agrees with validated outputs | ✅ |
 | MySQL root password set (optional, owner's decision) | 🔲 |
 | `vw_monthly_revenue` fix applied by an administrator (optional) | 🔲 |
-| Re-run the full validation after the Tableau build and before the final push | 🔲 |
+| Re-run the full validation after the Tableau build and before the final push | ✅ 2026-12-27 |
