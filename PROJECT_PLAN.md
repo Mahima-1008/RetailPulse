@@ -2,7 +2,7 @@
 
 **Project type:** E-Commerce Business Intelligence & Customer Analytics
 **Dataset:** Brazilian E-Commerce Public Dataset by Olist (Kaggle)
-**Owner:** Manish
+**Owner:** Mahima Kumari
 **Started:** 2026-11-12
 
 > **Current status (2026-11-27).** Phases 1–5 and 7 are complete and validated. Phase 6

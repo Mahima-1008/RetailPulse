@@ -93,7 +93,7 @@ acceptance list: [`tableau/tableau_completion_checklist.md`](../tableau/tableau_
 | After the dashboard: README link to the Tableau Public viz and the 8 screenshots | 🔲 |
 | Final commit and push (author: you only; no co-author lines) | 🔲 |
 | `.env`, raw, cleaned and Tableau data, workbooks and extracts not tracked | ✅ verified 2026-11-27 (`scripts/check_repository.py`) |
-| `LICENSE` added: MIT for the original code (© 2026 Manish Kumar); dataset stays CC BY-NC-SA 4.0 | ✅ 2026-11-27 |
+| `LICENSE` added: MIT for the original code (© 2026 Mahima Kumari); dataset stays CC BY-NC-SA 4.0 | ✅ 2026-11-27 |
 
 ## 7. Final project quality checks
 

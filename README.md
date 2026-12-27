@@ -405,7 +405,7 @@ This repository contains two kinds of material under **two separate licences**:
 
 | Material | Licence |
 |---|---|
-| **Original project code**: Python scripts, notebook code, SQL files, Tableau calculated-field definitions | **MIT License**, © 2026 Manish Kumar. See [`LICENSE`](LICENSE) |
+| **Original project code**: Python scripts, notebook code, SQL files, Tableau calculated-field definitions | **MIT License**, © 2026 Mahima Kumari. See [`LICENSE`](LICENSE) |
 | **The Olist dataset**: *Brazilian E-Commerce Public Dataset by Olist* ([Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)) | **CC BY-NC-SA 4.0**, owned by Olist. **Not covered by the MIT License** |
 
 - The raw and cleaned CSVs, and the Tableau data extracts, are **not redistributed** in
@@ -417,4 +417,4 @@ This repository contains two kinds of material under **two separate licences**:
 - Dataset attribution: Olist, *Brazilian E-Commerce Public Dataset by Olist*, Kaggle,
   CC BY-NC-SA 4.0.
 
-**Author:** Manish Kumar
+**Author:** Mahima Kumari

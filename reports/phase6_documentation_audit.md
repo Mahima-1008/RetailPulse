@@ -218,7 +218,7 @@ byte-identical, 15/15 MySQL checks.
 ## 9. Git status
 
 Latest commit: `b6eb1a6` — *Phase 4 consistency cleanup and Phase 5 security,
-automation, reproducibility* (author Manish Kumar; pushed to `origin/main`).
+automation, reproducibility* (author Mahima Kumari; pushed to `origin/main`).
 
 This audit's changes are **uncommitted**, by instruction: the modified files in
 §2 plus two new files (`documentation/project_completion_checklist.md`,

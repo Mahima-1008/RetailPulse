@@ -1,7 +1,7 @@
 # RetailPulse — Business Insights & Strategic Recommendations
 
 **Prepared:** 2026-11-13
-**Analyst:** Manish
+**Analyst:** Mahima Kumari
 **Data:** Olist Brazilian e-commerce marketplace, **September 2016 – October 2018**
 **Scope:** 99,441 orders · 96,096 customers · 3,095 sellers · 13.59M BRL gross merchandise value
 
